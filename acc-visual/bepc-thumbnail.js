@@ -1,0 +1,12 @@
+import {ringPoint,injectionPoint,ringArcs,sourcePoint} from './bepc-layout.js';
+
+// The portal thumbnail compresses the long linac; all connections use the 3D layout.
+export function colliderIllustration(){
+ const project=([x,,z])=>[455-(z<=112?z*2.7:112*2.7+(z-112)*.5),135+x*1.9];
+ const path=(fn,n=160)=>Array.from({length:n+1},(_,i)=>`${i?'L':'M'}${project(fn(i/n)).map(v=>v.toFixed(2)).join(' ')}`).join('');
+ const rings=[-1,1].map(q=>`<path d="${path(u=>ringPoint(q,u))}" fill="none" stroke="${q<0?'#387fc7':'#df806a'}" stroke-width="2"/>`).join('');
+ const arms=[-1,1].map(q=>`<path d="${path(u=>injectionPoint(q,u))}" fill="none" stroke="#9bb0c4" stroke-width="3"/>`).join('');
+ const marks=ringArcs.flatMap(([start,end])=>Array.from({length:6},(_,i)=>{const u=start+(end-start)*(i+.5)/6,p=project(ringPoint(-1,u)),next=project(ringPoint(-1,u+.001)),angle=Math.atan2(next[1]-p[1],next[0]-p[0])*180/Math.PI;return `<rect x="${p[0]-3}" y="${p[1]-3}" width="6" height="6" rx="1" fill="#a3b9cc" transform="rotate(${angle},${p[0]},${p[1]})"/>`;})).join('');
+ const gun=project(sourcePoint(-105)),exit=project(sourcePoint(-52));
+ return `<svg viewBox="0 0 530 270" aria-hidden="true"><defs><linearGradient id="portal-coral" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#f9ebe7"/></linearGradient></defs><rect width="530" height="270" rx="16" fill="url(#portal-coral)"/><g stroke="#dce5ee" stroke-width=".6">${Array.from({length:9},(_,i)=>`<path d="M0 ${35+i*26}H530M${i*70} 0V270"/>`).join('')}</g><path d="${path(u=>ringPoint(-1,u))}" fill="none" stroke="#c2d0dd" stroke-width="13" opacity=".55"/>${arms}${rings}${marks}<path d="M${gun.join(' ')}H${exit[0]}" stroke="#809db8" stroke-width="8" stroke-linecap="round"/><path d="M${gun.join(' ')}H${exit[0]}" stroke="#d9e7f1" stroke-width="2"/><circle cx="${gun[0]}" cy="${gun[1]}" r="6" fill="#bb955d"/><g transform="translate(455 135)"><rect x="-20" y="-14" width="40" height="28" rx="9" fill="#a4b8cc"/><rect x="-13" y="-14" width="26" height="28" rx="5" fill="#e1b881"/><rect x="-6" y="-14" width="12" height="28" rx="3" fill="#ecf3f8"/><circle r="3" fill="#e87965"/></g><g font-family="system-ui,sans-serif" font-size="10" fill="#526b82"><text x="85" y="115" text-anchor="middle">LINAC</text><text x="476" y="138">BESIII</text><text x="370" y="232">e⁺</text><text x="370" y="49">e⁻</text><path d="M83 215H49m5-4-5 4 5 4" fill="none" stroke="#526b82"/><text x="91" y="219">N</text></g></svg>`;
+}

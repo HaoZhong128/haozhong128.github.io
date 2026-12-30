@@ -1,0 +1,11 @@
+import {max1} from './max1-ui.js';
+import {R1} from './maxiv-orbit.js';
+import {buildSmall} from './maxiv-small-view.js';
+import {blochWorld,blochDirection} from './maxiv-small-orbit.js';
+import {blochPath} from './maxiv-bloch.js';
+import {buildBloch} from './maxiv-bloch-view.js';
+import {buildSite,mountSite} from './maxiv-site.js';
+const ring={system:'r1',build:buildSmall};
+const station={system:'bloch',name:'Bloch',ports:'r1-ports',start:'blFront',sample:'blSample',world:blochWorld,dir:blochDirection,path:blochPath,build:buildBloch};
+export const buildMax1=kit=>buildSite(kit,R1,max1.clock,ring,station);
+export const mountMax1Scene=(host,options,mount)=>mountSite(host,options,max1,R1,station,buildMax1,mount);

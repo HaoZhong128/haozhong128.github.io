@@ -1,0 +1,37 @@
+export const clamp=(x,lo=0,hi=1)=>Math.max(lo,Math.min(hi,Number(x)||0)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),fraction=(x,a,b)=>clamp((x-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+export const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,m)=>a.map(v=>v*m),mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t)),unit=a=>mul(a,1/(Math.hypot(...a)||1));
+let clock=0;
+export const STAGES=[["gun",16],
+ ["prebunch",19],
+ ["bunch",18],
+ ["power",20],
+ ["linac",23],
+ ["ltb",17],
+ ["dispersion",19],
+ ["septum",16],
+ ["boInjection",20],
+ ["boFocus",18],
+ ["boRamp",22],
+ ["extraction",19],
+ ["transfer",18],
+ ["monitor",18],
+ ["bump",23],
+ ["damping",20],
+ ["topup",18],
+ ["storage",19],
+ ["rf",22],
+ ["harmonic",19],
+ ["wiggler",22],
+ ["fan",18],
+ ["aperture",20],
+ ["mirror",17],
+ ["monochromator",22],
+ ["focus",23],
+ ["anvil",17],
+ ["powder",20],
+ ["pixels",18],
+ ["integration",21],
+ ["compression",21],
+ ["refine",23]].map(([id,duration],i)=>{const start=clock;clock+=duration;return {id,start,duration,system:i<8?'linac':i<20?'rings':i<26?'optics':'experiment'};});
+export const DURATION=clock,chapter=Object.fromEntries(STAGES.map(c=>[c.id,c]));
+export function frameAt(time){const t=clamp(time,0,clock),s=STAGES.find(s=>t<s.start+s.duration)||STAGES.at(-1);return {stage:s.id,local:t-s.start};}

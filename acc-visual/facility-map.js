@@ -1,0 +1,8 @@
+import {storage,booster,linac,beamline,beamAngles} from './layout.js';
+import {transferCurves} from './beam-routes.js';
+import {HEPS_EVIDENCE} from './heps-config.js';
+export function facilityMap(){
+ const transfers=transferCurves.map((curve,i)=>`<polyline class="map-transfer" points="${Array.from({length:65},(_,n)=>{const p=curve.getPoint(n/64);return `${p.x},${p.z}`;}).join(' ')}"><title>${['LB · 直线到增强器','BR · 增强器到储存环','RB · 储存环回增强器'][i]}</title></polyline>`).join('');
+ const paths=beamAngles.map((_,i)=>{const b=beamline(i);return `<path d="M${b.start.join(' ')} L${b.end.join(' ')}"/>`;}).join('');
+ return `<div class="facility-locator"><span>整机位置</span><svg viewBox="-100 -100 220 220" role="img" aria-label="直线加速器和增强器位于储存环内部，光束线切向引出至用户装置"><g data-map-device="beamlines" class="map-optics">${paths}</g><g data-map-device="endstations" class="map-optics">${beamAngles.map((_,i)=>{const p=beamline(i).end;return `<circle cx="${p[0]}" cy="${p[1]}" r="2"/>`;}).join('')}</g><circle data-map-device="storage" cx="${storage.x}" cy="${storage.z}" r="${storage.r}"/><circle data-map-device="booster" cx="${booster.x}" cy="${booster.z}" r="${booster.r}"/><path data-map-device="linac" d="M${linac.start.join(' ')} L${linac.end.join(' ')}"/>${transfers}<text x="20" y="6">储存环</text><text x="-37" y="-6">BOOSTER</text><text x="-30" y="32">直线</text></svg><button id="tour-facility">查看整机 ↗</button></div><details class="facility-inventory"><summary>一期装置配置</summary><p>射频：5 基频腔 + 2 谐波腔<br>插入件：16 波荡器 + 3 扭摆器<br>光束线：14 插入件线 + 1 弯铁线</p><p>按公开直线节编号布置；距离和元件尺寸为展示适度简化。</p>${HEPS_EVIDENCE.map(r=>`<a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.title} ↗</a>`).join('')}</details>`;
+}

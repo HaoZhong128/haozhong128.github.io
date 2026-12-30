@@ -1,0 +1,14 @@
+export default {
+ "最近 BPM 采样": "Last BPM sample",
+ "环中探针连续前进，单粒子振幅守恒。": "The probe advances continuously; each particle keeps its amplitude.",
+ "BPM 归一化相位图": "Normalized BPM phase diagram",
+ "相位图 · 非空间轨迹": "Phase diagram · not spatial tracks",
+ "矢量平均": "Vector average",
+ "蓝 δ<0 · 青 δ=0 · 金 δ>0": "Blue δ<0 · teal δ=0 · gold δ>0",
+ "动量与相位散开": "Momentum and phase spreading",
+ "单粒子振幅 0.8": "Particle amplitude 0.8",
+ "青色探针连续绕行；金点是固定 BPM 最近一次采到的位置，曲线与相空间保留同一次采样。32 圈对应 24 s 演示时间，横向归一化位移 ×0.55；环为等相移示意。": "The teal probe moves continuously. Gold marks the latest observation at a fixed BPM; the plots retain that same sample. 32 turns span 24 display seconds. Normalized offsets ×0.55; ring phase advance is illustrative and uniform.",
+ "同一组 17 个动量粒子连续绕行，蓝/青/金表示低/零/高动量偏差。中央是最近 BPM 采样的归一化相位图，红箭头为矢量平均，缩短代表退相干而非粒子振幅衰减；A/B 的粒子与箭头改用青/紫。归一化位移 ×0.55，色散位移 ×70。": "One cohort of 17 momentum groups circulates continuously: blue/teal/gold mean negative/zero/positive offsets. The central diagram retains the latest BPM phases. Its red vector average shrinks with decoherence, while each particle keeps its amplitude; A/B particles and arrows use teal/purple. Normalized offsets ×0.55; dispersion offsets ×70.",
+ "仅展示工作点的小数部分，两平面独立、无误差的一圈线性归一化映射；初始 X = Y = A，P = Pᵧ = 0。X、P 均为无量纲归一化坐标；不对应真实毫米。共振线是参考，在本理想模型中不会单独导致失稳。32 圈映射至 24 秒。环中只跟踪一个连续运动的探针，金点保留最近一次 BPM 采样；曲线和相空间也显示该次采样。连续环上相位采用等相移分布的示意，不表示整数工作点或 HEPS 磁格。": "Only fractional tunes are shown. The two independent planes follow an error-free, normalized linear one-turn map, starting at X=Y=A and P=Pᵧ=0. X and P are dimensionless, not millimetres. Resonance lines are references and do not themselves drive instability in this ideal map. 32 turns span 24 display seconds. One continuous probe circles the ring; a gold point retains the latest BPM sample, also shown in the curves and phase space. Uniform phase advance around the illustrative ring does not represent an integer tune or the HEPS lattice.",
+ "只研究水平一阶色品：Q₀ = 0.28，ξnat = −8，βₛ = 10 m。17 个等权动量组按 δᵢ = (i−8)σδ/√24 均匀采样，样本 rms 恰为 σδ。同相初始振幅 0.8；无量纲横向坐标。环中只有一组 17 个动量粒子，中央相位图保留最近一次 BPM 采样；色散闭轨偏移在环中均匀放大示意，不表示实际 D(s)。有限组采样可出现再相干。六极铁仅保留色散馈入的线性项，不含几何非线性、纵向振荡、阻尼或集体效应；质心减弱是相位散开，不是单粒子振幅衰减。": "Horizontal first-order chromaticity only: Q₀=0.28, ξnat=−8, βₛ=10 m. Seventeen equal-weight groups use δᵢ=(i−8)σδ/√24, giving exactly the stated rms spread. Initial amplitude 0.8, with all phases aligned and dimensionless transverse coordinates. One cohort circulates; the central phase diagram retains the latest BPM sample. Dispersive offsets are enlarged uniformly around the ring, not an actual D(s). Finite-group sampling can produce recoherence. The sextupole retains only linear dispersive feed-down: no geometric nonlinearities, synchrotron oscillations, damping or collective effects. Centroid decay is dephasing, not single-particle amplitude loss."
+};

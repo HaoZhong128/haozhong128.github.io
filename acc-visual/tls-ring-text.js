@@ -1,0 +1,73 @@
+import {TLS,critical,sw6} from './tls-ring-orbit.js';
+export const tlsText={
+ "tls-clear":["Two orbits at the septum","隔板出口的两条轨道","The incoming bunch is 28.7 mm inwards. The circulating bunch has moved 17.3 mm toward it. The remaining gap is 11.4 mm.","入射束向环内偏离 28.7 mm，原有束团已向内移动 17.3 mm。两束之间还相隔 11.4 mm。","28.7 mm"],
+ "tls-k3":["The third kicker","第三块踢铁","K1 and K2 have displaced the stored beam toward the septum. K3 kicks both beams back toward the normal orbit.","前两块踢铁把储存束推向隔板。第三块踢铁同时改变两束的方向，使它们朝正常轨道靠近。","K3"],
+ "tls-slope":["A shared direction","两束以同一斜率回落","The two centroids leave K3 almost parallel. The underlying bump drops 17.3 mm in the 1.485 m to K4. A three-pole magnet bends both paths locally.","两束离开 K3 时近似平行。K3 到 K4 间距为 1.485 米，理想凸轨落下 17.3 mm。中间还有一个三极磁铁，让两束在局部弯转。","11.65 mrad"],
+ "tls-swls":["A light source inside the bump","凸轨中的光源","A superconducting wavelength shifter occupies the space between K3 and K4. It also feeds the 01 beamlines.","第三、第四块踢铁之间还装有超导移波器。它同时为 01 系列光束线提供辐射。","SWLS"],
+ "tls-three":["A bend that closes","局部弯转后恢复方向","A 5 T central pole produces a harder spectrum. The two 3 T end poles sit 166 mm either side. Their opposite bends compensate the centre pole.","5 T 中心极发出更硬的辐射。距中心各 166 mm 的两个 3 T 端极向另一侧偏转电子，抵消中心极的总偏角。","5 T"],
+ "tls-k4":["Close the bump","闭合凸轨","At K4 the stored centroid returns to its reference line. The newly injected charge retains the original 11.4 mm relative displacement.","在第四块踢铁处，储存束中心回到参考线。新注入的电荷仍保留原来的 11.4 mm 相对偏移。","K4"],
+ "tls-bump":["Four kicks in one straight","一条直线节中的四次偏转","K1 and K4 have one polarity, K2 and K3 the opposite. The orange path shows how the incoming bunch joins halfway through the bump.","首尾两块踢铁同极性，中间两块方向相反。橙色轨迹标出了新束团从凸轨中部加入的位置。","K1–K4"],
+ "tls-bpm":["Opposite electrodes","相对电极","Opposing pickups sense different signals as the centroid moves sideways. Taking a normalized difference reduces sensitivity to total charge.","束团中心偏向一侧时，相对电极感应到不同信号。取归一化差值可以减小总电荷变化的影响。","BPM"],
+ "tls-qd":["Horizontal defocusing","水平散焦","The horizontal force points away from the axis in QD1. The same magnetic gradient focuses the beam vertically.","QD1 使电子在水平方向上偏离中心，同时在垂直方向上向中心聚焦。","QD1"],
+ "tls-qf":["Horizontal focusing","水平聚焦","QF2 reverses the gradient. The farther an electron is from the axis, the larger the restoring kick in the horizontal plane.","QF2 反转磁场梯度。离轴越远的电子在水平方向受到的回正作用越大。","QF2"],
+ "tls-match":["Match into the arc","匹配弧段入口","The third quadrupole finishes a short triplet. Together the lenses control both the size and the slope of the beam envelope.","第三块四极铁与前两块构成一组三联磁透镜，同时调节束流包络的尺寸和斜率。","QD3"],
+ "tls-edge":["Enter a combined-function bend","进入复合功能弯铁","The first bend begins after the matching triplet. Its field gradient changes the focusing while the mean field turns the beam.","第一块弯铁位于匹配三联透镜后。平均磁场使电子转向，横向场梯度同时改变聚焦。","B1"],
+ "tls-bend":["The first twenty degrees","第一次偏转 20°","A 1.22 m bend curves the 1.5 GeV orbit through 20°. Light from each point continues along that point’s tangent.","一块长 1.22 m 的弯铁使 1.5 GeV 电子偏转 20°。不同位置产生的光分别沿当地切线离开。","20°"],
+ "tls-sd":["Quadratic correction","二次场修正","The first sextupole produces a field proportional to the square of horizontal offset on the median plane. The sign is the same on either side.","在水平中面上，第一块六极铁的场与横向偏移的平方成正比。在轴线两侧，场的符号相同。","SD"],
+ "tls-dispersion":["Separate by momentum","按动量分开","Particles with different momenta occupy different horizontal positions here. A sextupole can therefore change focusing as a function of momentum.","不同动量的电子在这里占据不同水平位置。六极铁因而能按动量改变聚焦，抵消部分色差。","η"],
+ "tls-sf":["Opposite sextupole family","另一族六极铁","The SF magnets have the opposite polarity to SD. Two families help adjust horizontal and vertical chromaticities separately.","SF 和 SD 极性相反。配合布置两族六极铁，可以分别调节水平和垂直色品。","SF"],
+ "tls-middle":["The middle bend","中间弯铁","A second 20° turn brings the beam through the middle of the triple-bend cell. The matching elements repeat on the other side.","第二次 20° 偏转使电子通过三弯铁单元的中部。另一侧以镜像次序排列匹配元件。","B2"],
+ "tls-b3":["The third bend","第三块弯铁","After the third bend the heading has changed by 60°. The exit triplet prepares the beam for the next straight.","过第三块弯铁后，总方向变化达 60°。出口三联透镜将电子束匹配到下一条直线节。","B3"],
+ "tls-tba":["One sixth of TLS","全环的六分之一","Three bends, eight quadrupoles and four sextupoles form the main cell. The ring repeats this pattern six times.","每个主单元有三块弯铁、八块四极铁和四块六极铁。这一排列沿全环重复六次。","TBA"],
+ "tls-epu":["Variable polarization","可变偏振","EPU56 uses displaced magnet rows to control the relative phases of two transverse field components. The 05 ports share this source.","EPU56 通过错开磁列来调节两个横向场分量之间的相位差。05 系列光口共用这一光源。","EPU56"],
+ "tls-iasw":["A wiggler in an arc","藏在弧段中的扭摆器","Compact superconducting wigglers occupy short spaces inside arcs 2, 4 and 6. Arc 2 supplies the 07 source.","第二、第四和第六弧段内部的短空间装有紧凑超导扭摆器。其中第二弧段提供 07 光源。","IASW"],
+ "tls-u50":["Pass the spectroscopy source","经过能谱光源","U50 occupies the straight between the second and third arcs. Follow one full injection turn before returning here for the radiation process.","U50 位于第二、第三弧段之间的直线节。先跟随注入束完成一圈，再回到这里观察出光。","09A"],
+ "tls-lattice":["A sixfold ring","六重对称的磁格","The orbit is 120 m long. Each 20 m cell includes a share of two adjacent straights and one three-bend arc.","轨道全长 120 m。每个 20 m 单元包括一段三弯铁弧段以及前后相邻的半条直线节。","120 m"],
+ "tls-station":["One superconducting cavity","一只超导腔","A single operating CESR-B module compensates the radiated energy. It shares this straight with a superconducting wiggler.","在用的一台 CESR-B 超导模块负责补回辐射损失。它和一台超导扭摆器合用这条直线节。","CESR-B"],
+ "tls-feed":["Power through a coupler","耦合器馈入功率","The fundamental power coupler transfers radio-frequency energy into the cavity. Its electric field points along the electron trajectory on axis.","基频功率耦合器把射频能量送入腔体。在轴线上，电场沿电子前进的方向振荡。","499.654 MHz"],
+ "tls-bell":["Through the niobium cell","穿过铌腔","The cutaway exposes the single-cell contour and beam tubes. At a suitable phase the longitudinal force restores energy to the bunch.","剖面露出单腔轮廓和两端束管。电子以合适相位穿过时，纵向力做正功，使束团补回能量。","1.6 MV"],
+ "tls-phase":["Sample a different phase","改变到达相位","The synchronous particle samples only part of the peak voltage. The marker sweeps through earlier and later arrival phases to show the difference.","同步粒子只采到峰值电压的一部分。标记扫过提前和滞后的相位，显示电子得到的能量怎样改变。","φₛ"],
+ "tls-hom":["Higher-order modes","吸收高阶模","A passing bunch can excite other cavity modes. Ferrite loads around the beam tubes dissipate power carried out by those modes.","束团通过时也会激发其他模式。束管周围的铁氧体负载吸收沿束管传出的高阶模功率。","HOM"],
+ "tls-sw60":["A 32-pole wiggler","32 极超导扭摆器","After the RF module, SW60 uses 32 poles including 28 effective poles. The 3.2 T alternating field sends a broad X-ray fan toward 13A1.","射频腔下游的 SW60 共 32 极，其中有效磁极 28 个。3.2 T 交变磁场产生宽扇面的 X 射线，供给 13A1。","3.2 T"],
+ "tls-w200":["Long magnetic periods","长磁周期","W200 has 13 periods of 200 mm. A broad fan from the large angular sweep serves the 17 beamlines.","W200 有 13 个 200 mm 磁周期。较大的电子摆动角产生宽扇形辐射，送往 17 系列光束线。","W200"],
+ "tls-u90":["Longer wavelengths","更长的波长","The 90 mm undulator occupies the next straight. Its lower resonant energies support the 21 ports for photochemistry and chemical dynamics.","周期 90 mm 的波荡器占据下一条直线节。它提供较低的共振光子能量，服务于 21 系列光化学和化学动力学实验。","U90"],
+ "tls-ports":["Source tangents","各光源的出光切线","The highlighted rays are examples from the insertion-device ports. Their directions are fixed by the orbit at their sources.","亮线示意一组在用的插入件出光口。每条光轴的方向取决于发光点处的电子轨道切线。","SR"],
+ "tls-balance":["One-turn balance","一圈能量收支","The 18 main bends account for about 128 keV per electron per turn. The plotted balance isolates this contribution. Actual losses also depend on the insertion devices.","仅 18 块主弯铁就使每个电子每圈损失约 128 keV。图中单独核算这部分损失，实际运行还需考虑插入件。","128 keV"],
+ "tls-first":["Back after 400 ns","约 400 ns 后回到注入点","The kicker pulse lasts about five turns. Near its peak, a bunch returns to the injection point while much of the drive remains.","踢铁脉冲宽度约为五圈。束团在峰值附近注入后，第一次返回注入点时仍受到较强作用。","400 ns"],
+ "tls-decay":["The next passage","再过一圈","As kicker current falls, the local orbit bump shrinks. Betatron motion continues around that moving reference.","踢铁电流下降时，局部凸轨也逐渐收回。新电荷仍围绕变化的参考轨道作横向振荡。","2 μs"],
+ "tls-merge":["Settle into the stored bunch","并入原有束团","Over many turns radiation damping reduces the oscillation of the new charge. A compressed time scale makes that settling visible.","许多圈之后，辐射阻尼减小新增电荷的振荡。此处压缩了时间，便于看见逐渐并入原束团的过程。","22 nm·rad"],
+ "tls-clock":["Two hundred possible slots","两百个可用时隙","The RF completes 200 cycles per revolution. The blue markers show the available buckets before a new example fill begins. Neighbours are about 2 ns apart.","每圈有 200 个射频周期。蓝色标记显示新一轮填充示例开始前的可用桶位，相邻两桶相隔约 2 ns。","h = 200"],
+ "tls-train":["One shot spans 25 buckets","一次注入覆盖 25 个桶","A roughly 50 ns train delivers 25 bunches per injection. The orange section marks the most recent train.","一次注入的束团列约长 50 ns，包含 25 个束团。橙色部分标出最近送入的一列。","25"],
+ "tls-move":["Step by four","每次平移四个桶","Advance the first bucket by four addresses per shot. Most of the new train overlaps buckets that already contain charge.","每次把首个射频桶的地址推进四格。下一列中的大多数束团会进入已经存有电荷的桶。","+4"],
+ "tls-pattern":["A trapezoidal fill","形成梯形填充","Scanning the address back and forth produces repeated overlap in the middle and less overlap at the ends. The scan limits here are illustrative.","桶地址往返扫描时，中间区域重叠次数多、两端少，逐渐形成梯形分布。画面中的扫描边界为示例。","I(t)"],
+ "tls-undulator":["Back at U50","回到 U50","The camera now follows stored electrons through the 50 mm hybrid undulator that feeds 09A2.","镜头再次来到 09A2 的光源，沿着 50 mm 周期的混合型波荡器跟随储存电子。","U50"],
+ "tls-pole":["Alternating poles","交替排列的磁极","The upper bank is cut away to expose the electron path. Opposite field directions alternate every 25 mm.","上方磁列剖开后可以看见电子轨迹。磁场方向每隔 25 mm 交替反向。","25 mm"],
+ "tls-swing":["Micrometre motion","微米量级的摆动","The electron oscillates horizontally. Its lateral excursion is magnified in the model while the plot shows micrometres.","电子在水平面内摆动。模型将横向位移放大，图中保留实际的微米尺度。","x(s)"],
+ "tls-tangent":["Radiation along the tangent","沿切线辐射","As the electron changes direction, the narrow radiation cone sweeps from side to side. Its axis follows the instantaneous tangent.","电子转向时，狭窄的辐射锥随之左右扫动，中心方向始终跟随轨迹的瞬时切线。","θ"],
+ "tls-period":["One complete period","一个完整周期","At corresponding positions in successive periods the transverse velocity repeats. The light has advanced relative to the electron.","每过一个磁周期，电子的横向速度就回到相同状态。光相对电子向前滑移了一段距离。","50 mm"],
+ "tls-overlap":["Fields add forward","前向电场相加","At resonance, successive periods of one electron add in phase along the axis. The amber field grows with the number of periods. Red shows a pair of off-axis samples.","共振时，同一电子在相邻周期发出的光沿轴向同相叠加。金色电场随周期数增长。红色给出两侧偏轴方向的取样。","E ∝ N"],
+ "tls-narrow":["Other directions cancel","偏离轴线时部分抵消","Off-axis rays have a different path difference. Their fields partially cancel, leaving a narrower maximum around the forward direction.","偏轴方向的光程差发生变化，电场部分抵消，使前向主峰变窄。","1/N"],
+ "tls-coherent":["One electron, many periods","单个电子的多周期叠加","At the resonant peak a single electron’s field grows as N and its intensity as N². This does not require different electrons to share one optical phase.","在共振峰处，同一个电子经过 N 个周期的电场幅度按 N 增长，强度按 N² 增长。不同电子之间无需光学锁相。","N²"],
+ "tls-photon":["Select the fundamental","选择基波","The ideal 265 eV fundamental at 1.5 GeV requires a deflection parameter near 1.107. The electric field is horizontally polarized on axis.","在 1.5 GeV 下将基波调到 265 eV，需要的偏转参数约为 1.107。轴上辐射为水平线偏振。","265 eV"],
+ "tls-spectrum":["A finite spectral peak","有限宽度的谱峰","Seventy-six periods produce a narrow peak. At neighboring energies, the field from successive periods slips out of phase.","76 个磁周期产生狭窄的峰。偏离共振能量时，相邻周期发出的电场逐渐失相。","76"],
+ "tls-field":["Magnetic gap and wavelength","磁隙与波长","Compare separate gap settings. A smaller gap strengthens the field, raises K and lowers the fundamental photon energy. Restore the 265 eV setting for 09A2.","比较不同磁隙的设置。磁隙缩小，场增强，K 增大，基波光子能量降低。随后恢复 09A2 的 265 eV 设置。","K"],
+ "tls-select":["One source for the grating","送往光栅的光源","The 265 eV wavelength is about 4.68 nm. The beamline optics select a narrow passband from the radiation accepted on axis.","265 eV 对应约 4.68 nm 的波长。光束线从接收的轴向辐射中再选取一个窄能带。","4.68 nm"],
+ "tls-drift":["Along the extraction axis","沿出光轴前进","Photons continue on the tangent through the straight. Magnets can focus and bend the electrons without steering these photons.","光子沿切线穿过直线节。磁铁能使电子聚焦和转向，却不会使这些光子随电子一起改变方向。","09A"],
+ "tls-port":["Toward 09A2","前往 09A2","The photon axis continues toward the spherical grating. The next view follows the same light into the spin-sensitive experiment.","光轴直通球面光栅方向。下个镜头继续跟随这束光，进入自旋分辨实验。","09A2"]
+};
+export function tlsReading(id,s,l){
+ const {i,loc,x,bumped,bx,by,balance,field,shot,r}=s,z=[l('Station','环里程'),loc.toFixed(3)+' m'],e=[l('Beam energy','电子能量'),'1.5 GeV'],p=[l('Fundamental','基波'),'265 eV'];
+ if(i===3||i===4)return [[l('Local field','局部磁场'),s.triplet.b.toFixed(1)+' T'],[l('Local excursion','附加位移'),(1e3*s.triplet.z).toFixed(2)+' mm'],[l('Added angle','附加偏角'),(1e3*s.triplet.slope).toFixed(1)+' mrad']];
+ if(i===28)return [[l('Field peak','峰值磁场'),sw6.field.toFixed(1)+' T'],['Ec',critical(sw6.field).toFixed(2)+' keV'],[l('3D offset','三维偏移'),'× '+sw6.scale]];
+ if(i<=6||i>=33&&i<=35)return [z,[l('Stored','储存束'),bumped.toFixed(2)+' mm'],[l('Incoming','入射束'),x.toFixed(2)+' mm']];
+ if(i===22||i===31||i===32)return [z,[l('Net energy','净能量变化'),balance.toFixed(2)+' keV'],[l('Turn','单圈时间'),'400.28 ns']];
+ if(i>=23&&i<=27)return [[l('Frequency','射频频率'),'499.654 MHz'],['φ',(r*180/Math.PI).toFixed(2)+'°'],[l('RF kick','补能'),(TLS.voltage*Math.sin(r)).toFixed(2)+' keV']];
+ if(i===36)return [['h','200'],[l('Spacing','桶间距'),'2.001 ns'],[l('Turn','单圈时间'),'400.28 ns']];
+ if(i>=37&&i<=39)return [[l('Start bucket','首桶'),String(s.head)],[l('Occupied','已填桶数'),s.values.filter(Boolean).length+' / 200'],[l('Shot','注入次数'),String(shot)]];
+ if(i>=41&&i<=44)return [[l('Within period','周期内位置'),s.phase.toFixed(1)+' mm'],[l('Excursion','横向偏移'),(1e6*s.o.z).toFixed(2)+' µm'],[l('Tangent','切线角'),(1e6*s.o.slope).toFixed(1)+' µrad']];
+ if(i>=45&&i<=48)return [['N',String(s.completed)],['θ',(s.view*1e6).toFixed(1)+' µrad'],['I(θ) / I(0)',s.interference.profile.toFixed(3)]];
+ if(i===49)return [['N','76'],[l('Probe energy','取样能量'),s.sample.toFixed(2)+' eV'],['I / Iₘₐₓ',s.interference.profile.toFixed(3)]];
+ if(i===50)return [['K',s.setting.toFixed(3)],[l('Fundamental','基波'),s.energy.toFixed(1)+' eV'],['λ',(1239.841984/s.energy).toFixed(2)+' nm']];
+ if(i>=40)return [p,[l('Period','磁周期'),'50 mm'],i<48?['K',TLS.K.toFixed(3)]:['λ',(TLS.wave*1e9).toFixed(3)+' nm']];
+ return [z,field?[l('Bend field','弯铁磁场'),field.toFixed(3)+' T']:e,['βₓ / βᵧ',bx.toFixed(2)+' / '+by.toFixed(2)+' m']];
+}

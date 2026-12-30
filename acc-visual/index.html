@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#f5f8fc">
+ <meta name="description" content="Accelerator Visualizations, formerly HEPS-light-explorer, is an independent directory of operating accelerators and colliders with 3D models, guided tours and physics visualizations." translate="no">
+ <title>HEPS light source · Accelerator Visualizations</title>
+ <link rel="stylesheet" href="./styles.css">
+ <link rel="canonical" href="https://haozhong128.github.io/acc-visual/">
+ <meta name="robots" content="index, follow">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="Accelerator Visualizations" translate="no">
+ <meta property="og:title" content="Accelerator Visualizations" translate="no">
+ <meta property="og:url" content="https://haozhong128.github.io/acc-visual/">
+ <meta property="og:description" content="Accelerator Visualizations, formerly HEPS-light-explorer, is an independent directory of operating accelerators and colliders with 3D models, guided tours and physics visualizations." translate="no">
+ <script type="application/ld+json">
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Accelerator Visualizations",
+  "alternateName": ["HEPS-light-explorer", "HEPS Light Explorer", "加速器可视化"],
+  "url": "https://haozhong128.github.io/acc-visual/",
+  "description": "Accelerator Visualizations, formerly HEPS-light-explorer, is an independent directory of operating accelerators and colliders with 3D models, guided tours and physics visualizations.",
+  "inLanguage": ["en", "zh-CN"]
+ }
+ </script>
+ 
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+ <link rel="modulepreload" href="./vendor/three.module.js">
+ <link rel="modulepreload" href="./app.js">
+ <link rel="modulepreload" href="./atlas-data.js">
+ <link rel="modulepreload" href="./bepc-narrative.js">
+ <link rel="modulepreload" href="./i18n-en-1.js">
+ <link rel="modulepreload" href="./i18n-en-2.js">
+ <link rel="modulepreload" href="./i18n-en-3.js">
+ <link rel="modulepreload" href="./principles-transverse.js">
+ <link rel="modulepreload" href="./principles-technology.js">
+ <link rel="modulepreload" href="./principles-ui.js">
+</head>
+<body>
+ <a class="skip-link" href="#content">跳至内容</a>
+ <header class="header">
+  <a class="brand" href="#/overview" aria-label="加速器可视化首页"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-word">加速器可视化<span>ACCELERATOR VISUALIZATIONS</span></span></a>
+  <nav class="top-nav" aria-label="主导航"><a href="#/home" data-nav="home">装置目录</a><a href="#/lab" data-nav="lab">原理可视化</a><a href="#/about" data-nav="about">关于</a></nav>
+  <div class="header-end"><div class="language-switch" role="group" aria-label="Language / 语言" translate="no"><button type="button" data-language="en" lang="en" aria-label="Use English" aria-pressed="true">EN</button><button type="button" data-language="zh" lang="zh-CN" aria-label="切换中文" aria-pressed="false">中文</button></div><span class="status-dot"></span><span>交互式科学探索</span><button class="icon-button" id="help-button" aria-label="查看操作帮助" title="操作帮助">?</button></div>
+ </header>
+ <main id="content" tabindex="-1">
+  <section class="explorer" aria-label="三维装置探索">
+   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+   <div id="stage"><div id="canvas-host" aria-label="可旋转的 HEPS 教学模型"></div><div id="model-labels"></div><div class="facility-key-hint" aria-hidden="true"><kbd>方向键</kbd> 旋转 <span>·</span> <kbd>Shift + 方向键</kbd> 平移 <span>·</span> <kbd>+ / −</kbd> 缩放 <span>·</span> <kbd>Home</kbd> 复位</div><span id="facility-model-instructions" class="facility-key-description">点击模型或按 Tab 移入后，方向键旋转，Shift 加方向键平移，加减键缩放，Home 复位。导览中手动调整会暂停自动运镜，Home 恢复当前环节的导览视角。空格播放或暂停。</span><div id="model-loading"><span class="loading-orbit"></span><span>正在构建光的旅程</span></div><div id="tour-shutter" aria-hidden="true"></div><section id="facility-recovery" class="facility-recovery" hidden aria-labelledby="facility-recovery-title"><span class="facility-recovery-kicker">三维视图</span><h2 id="facility-recovery-title">模型暂时中断</h2><p id="facility-recovery-message" role="status" aria-live="polite"></p><div><button id="facility-restore" class="primary-button" type="button">尝试恢复模型 <span aria-hidden="true">↻</span></button><a href="#/lab">查看原理可视化 ↗</a></div></section></div>
+   <aside class="story" id="story">
+    <span class="eyebrow" translate="no">HEPS-light-explorer</span>
+    <h1>Accelerator Visualizations</h1>
+    <p class="intro">浏览全球加速器目录，查看三维模型、运行导览及原理可视化。</p>
+    <div class="story-actions"><a class="primary-button" href="#/tour">查看 HEPS 运行导览 <span>↗</span></a></div>
+   </aside>
+   <div class="scene-heading"><span class="corner-mark"></span><div><span id="scene-caption">HEPS / 装置总览</span><small id="scene-subtitle">高能同步辐射光源 · 北京怀柔</small></div></div>
+   <div id="hover-hint" hidden role="status"></div>
+   <div class="scene-tools" aria-label="视角工具">
+    <button class="icon-button" id="focus-model" aria-pressed="false">专注模型</button>
+    <button class="icon-button" id="reset-view" aria-label="重置视角" title="重置视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+    <button class="icon-button" id="top-view" aria-label="切换俯视视角" title="俯视视角"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></button>
+    <button class="icon-button" id="zoom-in" aria-label="放大模型" title="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="icon-button" id="zoom-out" aria-label="缩小模型" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   </div>
+   <div class="scene-note"><span class="live-dot"></span>交互模型 <span class="note-divider">/</span> 原理示意 · 非工程比例</div>
+   <div class="legend"><span><i class="electron-dot"></i>电子束</span><span><i class="photon-dot"></i>光子束</span></div>
+   <div class="orbit-hint"><svg viewBox="0 0 24 24"><path d="M9 10V5a2 2 0 0 1 4 0v6l2-1 3 3v6H8l-4-6 2-2 3 3"/></svg>拖动旋转 <span>·</span> 滚动缩放</div>
+   <div id="scene-overlay"></div>
+   <aside id="part-inspector" aria-label="装置部件探索"></aside><p id="focus-info"></p>
+   <div class="stage-controls"><button id="play-toggle" class="play-control" aria-label="暂停动画"><span id="play-icon">Ⅱ</span><span id="play-label">暂停</span></button><span class="control-separator"></span><label class="speed-label">播放速度 <select id="speed" aria-label="动画速度"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label><span class="control-separator"></span><label class="speed-label quality-label">画质 <select id="quality" aria-label="模型画质"><option value="fine">精细</option><option value="smooth">流畅</option></select></label><span class="control-separator"></span><button class="layer-toggle active" id="layer-equipment" aria-pressed="true">设备</button><button class="layer-toggle active" id="layer-beam" aria-pressed="true">束流</button><button class="layer-toggle active" id="layer-labels" aria-pressed="true">标注</button><button class="layer-toggle" id="layer-building" aria-pressed="false">建筑</button></div>
+  </section>
+  <section class="device-strip" aria-label="装置模块"><div class="strip-caption"><span>探索装置</span><span>跟随一束电子，抵达微观世界 <i>↘</i></span></div><nav id="device-nav" aria-label="五大装置"></nav></section>
+  <footer id="site-disclaimer" aria-label="网站声明">
+   <p><strong>加速器可视化</strong> <span translate="no">/ HEPS-light-explorer</span></p>
+   <p>本站为个人制作的加速器原理可视化网站，<strong>非任何装置或机构的官方网站</strong>，仅供个人学习、展示与交流使用。</p>
+   <p><span>当前版本仍存在较多错误与不准确之处，欢迎指正。</span> <span class="disclaimer-contact"><span>详情请联系：</span><span class="disclaimer-email" translate="no">zhonghao@ihep.ac.cn</span></span></p>
+  </footer>
+ </main>
+ <dialog id="help-dialog"><button class="dialog-close icon-button" aria-label="关闭帮助">×</button><span class="eyebrow">使用指南</span><h2>开始探索。</h2><p>点击目录表头可排序，再点一次可切换顺序。选择装置后，可以查看参数和资料来源、探索三维模型或打开运行导览。选择导览章节可定位到相应步骤。</p><p>按空格或点击播放按钮可播放或暂停。调整参数或操作控件时，空格保留原有功能。播放速度只改变动画节奏，不能用来推断真实粒子的速度。</p><p>拖动模型可旋转，滚轮可缩放。点击模型或按 Tab 移入后，用方向键旋转，Shift 加方向键平移，加减键缩放，Home 复位。导览中手动调整视角后，按 Home 恢复当前环节的导览视角。</p><p>在 HEPS 模型中，可用位置图或底部卡片定位设备，按 Esc 返回先前视角。控制条可分别显示或隐藏设备、束流、标注和建筑。在装置详情中，点击步骤或拖动时间轴即可观察束流和参数的变化。</p><p>原理可视化可通过左侧目录搜索名词和现象，用“联动”“元件模型”“曲线”切换展示内容。调整参数、拖动时间轴、记录 A/B 对照；“专注展示”可放大演示区域。点击原理模型，或按 Tab 将焦点移入模型后，可用方向键旋转、Shift 加方向键平移、加减键缩放、Home 复位；空格仍控制播放和暂停。同一次浏览中，切换原理后返回会暂停恢复上次的参数、时刻、视角、图层与对照。站内切换不会改变网址或新增浏览记录；刷新页面会返回首页并重置本次调整。</p><p class="muted">模型依据公开资料制作，位置、尺寸、时间和粒子轨迹经过示意简化。画面未接入实时运行数据。合成的探测记录和成像结果仅供演示，具体假设见各装置说明。</p><button class="primary-button" id="help-close">知道了 <span>↗</span></button></dialog>
+ <div id="toast" role="status"></div>
+ <noscript><p class="noscript">Enable JavaScript to explore the directory, 3D models, guided tours and physics visualizations.<br><span lang="zh-CN">请启用 JavaScript 查看全球装置目录、三维模型、运行导览及原理可视化。</span></p></noscript>
+ <script type="module" src="./app.js"></script>
+</body>
+</html>
